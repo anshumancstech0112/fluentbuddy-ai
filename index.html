@@ -74,7 +74,7 @@ document.addEventListener("click",e=>{const goBtn=e.target.closest("[data-go]");
 $("themeBtn").addEventListener("click",()=>{document.documentElement.classList.toggle("light");let light=document.documentElement.classList.contains("light");try{localStorage.setItem("fb2-theme",light?"light":"dark");}catch(e){}$("themeBtn").textContent=light?"☾":"☼";});
 try{if(localStorage.getItem("fb2-theme")==="light"){document.documentElement.classList.add("light");$("themeBtn").textContent="☾";}}catch(e){}
 $("profileBtn").addEventListener("click",()=>show("profile"));
-$("practiceStart").addEventListener("click",()=>{data.sessions=(data.sessions||0)+1;const today=new Date().toISOString().slice(0,10);if(data.lastDay!==today){data.streak=(data.streak||0)+1;data.lastDay=today;}save();update();toast("Practice session started — the live AI coach arrives in Phase 2.");});
+
 $("level").addEventListener("change",e=>{try{localStorage.setItem("fb2-level",e.target.value);}catch(e){}toast("Learning level saved.");});
 $("language").addEventListener("change",e=>{try{localStorage.setItem("fb2-language",e.target.value);}catch(e){}toast("Explanation preference saved.");});
 try{if(localStorage.getItem("fb2-level"))$("level").value=localStorage.getItem("fb2-level");if(localStorage.getItem("fb2-language"))$("language").value=localStorage.getItem("fb2-language");}catch(e){}
