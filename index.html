@@ -1,150 +1,80 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10152b">
-  <meta name="description" content="Your personal English speaking practice companion.">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <title>FluentBuddy AI</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0c1020;--panel:#171d35;--muted:#aab3ce;--accent:#8b7cff;--green:#55d6a2}
-    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top,#22254b 0,#0c1020 48%);font:16px system-ui,-apple-system,Segoe UI,sans-serif;color:#f7f8ff;min-height:100vh}
-    main{max-width:760px;margin:auto;padding:22px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#8b7cff,#4bd4b0);display:grid;place-items:center;font-size:23px}
-    h1{font-size:21px;margin:0}.sub{color:var(--muted);font-size:13px}.pill{border:1px solid #394263;border-radius:99px;padding:7px 11px;font-size:12px;color:#cdd3ed}
-    .hero{margin:26px 0 18px}.hero h2{font-size:28px;line-height:1.15;margin:0 0 8px}.hero p{color:var(--muted);margin:0}
-    .card{background:rgba(23,29,53,.92);border:1px solid #303958;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0003}
-    .coach{display:flex;align-items:center;gap:14px}.orb{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c6bdff,#806dff 48%,#342d78);display:grid;place-items:center;font-size:28px;box-shadow:0 0 32px #8b7cff55}
-    .coach h3{margin:0 0 4px}.coach p{margin:0;color:var(--muted);font-size:13px}
-    .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:14px;padding:13px 17px;font-weight:700;font-size:15px;cursor:pointer}
-    .primary{background:linear-gradient(135deg,#9b8cff,#7462f4);color:white;flex:1}.secondary{background:#293250;color:#f5f6ff}.stop{background:#482b43;color:#ffdce9}
-    .status{color:var(--green);font-size:13px;margin-top:12px;min-height:20px}
-    .transcript{min-height:100px;max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:10px}
-    .bubble{padding:11px 13px;border-radius:14px;max-width:92%;line-height:1.45;font-size:14px;white-space:pre-wrap}
-    .bot{background:#292d50;align-self:flex-start}.user{background:#5144a1;align-self:flex-end}
-    .correction{border-left:3px solid var(--green);padding:10px 12px;background:#172d32;border-radius:8px;margin-top:10px;font-size:14px;line-height:1.5}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#202744;border-radius:14px;padding:13px}.stat b{font-size:22px;display:block}.stat span{font-size:12px;color:var(--muted)}
-    label{font-size:13px;color:var(--muted);display:block;margin:12px 0 6px}select,input{width:100%;background:#10162b;border:1px solid #394263;border-radius:12px;padding:12px;color:white;font:inherit}
-    .tiny{font-size:12px;color:var(--muted);line-height:1.5}.foot{text-align:center;color:#8790ad;font-size:12px;margin-top:24px}
-    @media(max-width:480px){.hero h2{font-size:25px}.grid{grid-template-columns:1fr 1fr}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111326"><meta name="description" content="FluentBuddy AI — your friendly English learning companion.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>FluentBuddy AI</title>
+<style>
+:root{color-scheme:dark;--bg:#101225;--panel:#191d36;--panel2:#222746;--text:#f7f7ff;--muted:#a8aecb;--line:#303657;--purple:#9585ff;--blue:#62b5ff;--mint:#65dfbd;--shadow:0 18px 45px #05071355}
+:root.light{color-scheme:light;--bg:#f4f5ff;--panel:#fff;--panel2:#f0efff;--text:#191a31;--muted:#686d89;--line:#e1e3f2;--purple:#6e5be8;--blue:#2688d8;--mint:#168e70;--shadow:0 14px 36px #30335a14}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#48407855,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;transition:background .2s,color .2s}
+button{font:inherit;cursor:pointer} .app{max-width:1040px;margin:auto;padding:22px 20px 104px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px}.logo{height:46px;width:46px;border-radius:16px;background:linear-gradient(135deg,#a38cff,#5d9cff 58%,#62e0c0);display:grid;place-items:center;color:white;font-size:22px;font-weight:800;box-shadow:0 8px 24px #7567e955}.brand h1{font-size:18px;margin:0;letter-spacing:-.4px}.brand p{font-size:12px;color:var(--muted);margin:1px 0 0}.header-actions{display:flex;gap:9px}.icon-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);height:42px;width:42px;border-radius:14px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--purple)}.welcome{margin:32px 0 20px}.welcome h2{font-size:clamp(27px,5vw,40px);line-height:1.12;letter-spacing:-1.2px;margin:7px 0}.welcome p{color:var(--muted);margin:0}
+.hero{position:relative;overflow:hidden;border:1px solid #7869d955;border-radius:26px;padding:24px;background:linear-gradient(115deg,#29244e,#242e58 62%,#21445a);box-shadow:var(--shadow);color:#fff}.hero:after{content:"✦";position:absolute;right:30px;top:8px;font-size:100px;color:#ffffff13}.hero-content{position:relative;z-index:1;max-width:620px}.hero h3{font-size:24px;line-height:1.2;margin:9px 0}.hero p{color:#d3d6f4;margin:0 0 17px}.primary{border:0;border-radius:13px;background:linear-gradient(135deg,#a28dff,#7066f0);color:white;padding:12px 17px;font-weight:750;box-shadow:0 8px 20px #7162e955}.primary:active,.tile:active{transform:scale(.98)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:27px 0 12px}.section-head h3{font-size:17px;margin:0}.subtle{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat,.panel,.tile{background:var(--panel);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.stat{padding:16px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:26px;letter-spacing:-.8px;margin:8px 0 0}.stat small{color:var(--mint);font-size:11px}
+.progress-track{height:8px;background:var(--panel2);border-radius:20px;overflow:hidden;margin-top:13px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--mint));border-radius:20px;transition:width .3s}
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{padding:17px;text-align:left;color:var(--text);transition:transform .15s,border-color .15s}.tile:hover{border-color:var(--purple);transform:translateY(-2px)}.tile-icon{height:42px;width:42px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:var(--panel2);margin-bottom:12px}.tile b{display:block;font-size:14px}.tile span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.lower{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin-top:14px}.panel{padding:18px}.panel h3{margin:0 0 5px;font-size:16px}.challenge-row{display:flex;align-items:center;gap:13px;margin-top:15px}.challenge-icon{height:48px;width:48px;border-radius:15px;background:#f6b84a22;display:grid;place-items:center;font-size:23px}.challenge-row p{margin:0;color:var(--muted);font-size:12px}.challenge-row b{font-size:14px}.word{font-size:23px;font-weight:800;letter-spacing:.3px;margin-top:10px}.word-meaning{color:var(--muted);font-size:13px}.outline{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:11px;padding:9px 12px;font-size:12px;font-weight:700;margin-top:13px}
+.page{display:none}.page.active{display:block}.page-title{font-size:27px;margin:28px 0 5px}.page-desc{color:var(--muted);margin:0 0 20px}.feature-list{display:grid;gap:10px}.feature-row{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);display:flex;gap:13px;align-items:center}.feature-row .tile-icon{margin:0;flex:none}.feature-row b{display:block}.feature-row small{color:var(--muted)}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--line)}.nav-inner{max-width:600px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.nav-btn{border:0;background:transparent;color:var(--muted);padding:8px 4px;border-radius:13px;font-size:11px;font-weight:650}.nav-btn span{display:block;font-size:19px;margin-bottom:2px}.nav-btn.active{background:var(--panel2);color:var(--purple)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 15px;border-radius:12px;font-size:13px;box-shadow:var(--shadow);display:none;z-index:9;max-width:90%;text-align:center}
+@media(max-width:650px){.app{padding:17px 15px 100px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}.modules{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.hero{padding:21px}.hero h3{font-size:21px}}
+</style>
 </head>
 <body>
+<div class="app">
+<header><div class="brand"><div class="logo">F</div><div><h1>FluentBuddy AI</h1><p>Your friendly English companion</p></div></div><div class="header-actions"><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☼</button><button class="icon-btn" id="profileBtn" aria-label="Profile">☺</button></div></header>
 <main>
-  <header class="top">
-    <div class="brand"><div class="logo">🗣️</div><div><h1>FluentBuddy AI</h1><div class="sub">Your everyday English practice partner</div></div></div>
-    <span class="pill">BETA · FREE</span>
-  </header>
-  <section class="hero"><h2>Speak more.<br>Worry less.</h2><p>Practise English aloud, get simple corrections, and build confidence one conversation at a time.</p></section>
-  <section class="card">
-    <div class="coach"><div class="orb">✦</div><div><h3>Your AI-style speaking coach</h3><p>Friendly practice · Beginner to job-ready</p></div></div>
-    <div class="controls">
-      <button class="btn primary" id="startBtn">🎙 Start speaking</button>
-      <button class="btn secondary" id="stopBtn">Stop</button>
-    </div>
-    <div class="status" id="status">Tap Start speaking and allow microphone access.</div>
-    <p class="tiny">Voice recognition works best in Chrome on Android and requires an internet connection. Speech recognition availability varies by browser.</p>
-  </section>
-  <section class="card">
-    <h3 style="margin-top:0">Conversation</h3>
-    <div class="transcript" id="transcript"><div class="bubble bot">Hello! I'm your FluentBuddy. Tell me about your day in 2–3 sentences. Don't worry about mistakes.</div></div>
-    <div id="feedback"></div>
-  </section>
-  <section class="card">
-    <h3 style="margin-top:0">Your practice snapshot</h3>
-    <div class="grid">
-      <div class="stat"><b id="turns">0</b><span>Speaking turns</span></div>
-      <div class="stat"><b id="words">0</b><span>Words spoken</span></div>
-    </div>
-    <label for="level">Your current level</label>
-    <select id="level"><option>Beginner</option><option>Elementary</option><option>Intermediate</option><option>Advanced</option></select>
-    <label for="topic">Conversation topic</label>
-    <select id="topic"><option value="daily life">Daily life</option><option value="college">College and studies</option><option value="technology">Technology and AI</option><option value="job interviews">Job interviews</option><option value="friends and hobbies">Friends and hobbies</option></select>
-  </section>
-  <section class="card">
-    <h3 style="margin-top:0">How corrections work</h3>
-    <p class="tiny">This first version gives basic rule-based feedback for common mistakes and helps you practise speaking for free. It is not yet connected to a large language model, so it cannot reliably detect every grammar or pronunciation error. We'll add a genuinely intelligent AI backend in a later step if a free service with suitable limits is available.</p>
-  </section>
-  <div class="foot">FluentBuddy AI · Built for daily practice · Your speech is processed by your browser's speech service.</div>
+<section class="page active" id="homePage">
+<div class="welcome"><div class="eyebrow">YOUR DAILY LEARNING SPACE</div><h2>Hey there, learner! ✨</h2><p>A little practice today. A lot more confidence tomorrow.</p></div>
+<div class="hero"><div class="hero-content"><div class="eyebrow" style="color:#c7bdff">YOUR AI LEARNING COMPANION</div><h3>Ready to find your voice in English?</h3><p>Practice at your own pace. When you feel stuck, FluentBuddy will help you with examples and simple explanations.</p><button class="primary" data-go="practice">Start a practice session&nbsp; →</button></div></div>
+<div class="section-head"><h3>Your progress</h3><span class="subtle">Saved on this device</span></div>
+<div class="stats"><div class="stat"><div class="stat-top">🔥 Streak</div><strong id="streakStat">0 days</strong><small>Keep showing up</small></div><div class="stat"><div class="stat-top">💬 Sessions</div><strong id="sessionStat">0</strong><small>Practice sessions</small></div><div class="stat"><div class="stat-top">⏱ Minutes</div><strong id="minuteStat">0</strong><small>Learning time</small></div></div>
+<div class="section-head"><h3>Explore your learning tools</h3><span class="subtle">Choose a path</span></div>
+<div class="modules">
+<button class="tile" data-go="practice"><div class="tile-icon">🎙️</div><b>AI Speaking Partner</b><span>Build speaking confidence</span></button>
+<button class="tile" data-go="grammar"><div class="tile-icon">✍️</div><b>Grammar Coach</b><span>Learn from corrections</span></button>
+<button class="tile" data-go="pronunciation"><div class="tile-icon">🔊</div><b>Pronunciation</b><span>Work on clear speech</span></button>
+<button class="tile" data-go="vocabulary"><div class="tile-icon">📚</div><b>Vocabulary</b><span>Grow your word bank</span></button>
+<button class="tile" data-go="challenge"><div class="tile-icon">🏆</div><b>Daily Challenge</b><span>Make practice a habit</span></button>
+<button class="tile" data-go="stories"><div class="tile-icon">📖</div><b>Story Learning</b><span>Learn through stories</span></button>
+<button class="tile" data-go="debate"><div class="tile-icon">🗣️</div><b>AI Debate</b><span>Express your opinions</span></button>
+<button class="tile" data-go="interview"><div class="tile-icon">💼</div><b>Interview Practice</b><span>Prepare with confidence</span></button>
+<button class="tile" data-go="progress"><div class="tile-icon">📈</div><b>Progress Report</b><span>See your learning journey</span></button>
+</div>
+<div class="lower"><div class="panel"><h3>Today's mini challenge</h3><div class="challenge-row"><div class="challenge-icon">🌱</div><div><b>Introduce yourself in 3 sentences</b><p>Say your name, what you do, and one thing you enjoy.</p></div></div><button class="outline" data-go="challenge">Try today's challenge →</button></div><div class="panel"><h3>Word of the day</h3><div class="word">Confident</div><div class="word-meaning">आत्मविश्वासी · Feeling sure about yourself.</div><button class="outline" data-go="vocabulary">Explore vocabulary →</button></div></div>
+</section>
+<section class="page" id="practicePage"><h2 class="page-title">Speaking practice 🎙️</h2><p class="page-desc">A friendly space to practise. The full conversational AI engine is coming in Phase 2.</p><div class="panel"><h3>Choose how you'd like help</h3><div class="feature-list" style="margin-top:14px"><div class="feature-row"><div class="tile-icon">💡</div><div><b>I'm confused</b><small>Get a sample answer and a simpler explanation.</small></div></div><div class="feature-row"><div class="tile-icon">🇮🇳</div><div><b>Explain in Hindi</b><small>Understand the meaning before trying again.</small></div></div><div class="feature-row"><div class="tile-icon">🧩</div><div><b>Give me an example</b><small>See a model sentence to help you get started.</small></div></div></div><button class="primary" style="margin-top:17px" id="practiceStart">Begin guided practice</button></div></section>
+<section class="page" id="progressPage"><h2 class="page-title">Your progress 📈</h2><p class="page-desc">Your learning activity is stored locally on this device.</p><div class="stats"><div class="stat"><div class="stat-top">🔥 Streak</div><strong id="pStreak">0 days</strong></div><div class="stat"><div class="stat-top">💬 Sessions</div><strong id="pSessions">0</strong></div><div class="stat"><div class="stat-top">⏱ Minutes</div><strong id="pMinutes">0</strong></div></div><div class="panel" style="margin-top:14px"><h3>Daily learning goal</h3><p class="subtle">Your starter goal is 20 minutes a day.</p><div class="progress-track"><div class="progress-fill" id="goalFill"></div></div><p class="subtle" id="goalText">0 of 20 minutes completed</p></div></section>
+<section class="page" id="profilePage"><h2 class="page-title">Your learning profile</h2><p class="page-desc">Make your practice feel comfortable and personal.</p><div class="panel"><label for="level" class="subtle">English level</label><select id="level" style="width:100%;padding:12px;border-radius:12px;background:var(--panel2);color:var(--text);border:1px solid var(--line)"><option>Beginner</option><option>Elementary</option><option>Intermediate</option><option>Advanced</option></select><label for="language" class="subtle" style="display:block;margin-top:17px">Explanation language</label><select id="language" style="width:100%;padding:12px;border-radius:12px;background:var(--panel2);color:var(--text);border:1px solid var(--line)"><option>Hindi + English</option><option>English only</option><option>Hindi only</option></select><p class="subtle" style="margin-top:16px">More personalization options will arrive in upcoming phases.</p></div></section>
+<section class="page" id="modulePage"><h2 class="page-title" id="moduleTitle">Learning module</h2><p class="page-desc" id="moduleDesc">This learning tool is planned for a future phase.</p><div class="panel"><div style="font-size:34px" id="moduleEmoji">✨</div><h3 id="moduleHeading">Coming soon</h3><p class="subtle" id="moduleBody">We're building this carefully so it works well on your phone and stays free to use.</p><button class="outline" data-go="home">Back to dashboard</button></div></section>
 </main>
+</div>
+<nav><div class="nav-inner"><button class="nav-btn active" data-page="home"><span>⌂</span>Home</button><button class="nav-btn" data-page="practice"><span>◉</span>Practice</button><button class="nav-btn" data-page="progress"><span>▥</span>Progress</button><button class="nav-btn" data-page="profile"><span>☺</span>Profile</button></div></nav>
+<div class="toast" id="toast" role="status"></div>
 <script>
-(() => {
- const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
- const synth = window.speechSynthesis;
- const statusEl=document.getElementById('status'), transcript=document.getElementById('transcript'), feedback=document.getElementById('feedback');
- const startBtn=document.getElementById('startBtn'), stopBtn=document.getElementById('stopBtn');
- let recognition=null, listening=false, turnCount=0, wordCount=0;
- const topics=()=>document.getElementById('topic').value;
- function addBubble(text,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;transcript.appendChild(d);transcript.scrollTop=transcript.scrollHeight;}
- function say(text){if(!synth)return; synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-IN';u.rate=.92;synth.speak(u);}
- function correct(text){
-   let fixes=[];
-   const rules=[
-    [/\bi am go(ing)? to\b/ig,'I am going to','Use “I am going to” before a verb ending in -ing, or “I go” for a routine.'],
-    [/\bi am agree\b/ig,'I agree','“Agree” is a verb, so do not use “am” before it.'],
-    [/\bhe go to\b/ig,'he goes to','With he/she/it in the present simple, usually add -s or -es.'],
-    [/\bshe go to\b/ig,'she goes to','With he/she/it in the present simple, usually add -s or -es.'],
-    [/\bi didn.t went\b/ig,"I didn't go","After “didn't”, use the base form of the verb: go, not went."],
-    [/\bi have 20 years old\b/ig,'I am 20 years old','For age, use “I am”, not “I have”.'],
-    [/\bdiscuss about\b/ig,'discuss','“Discuss” does not need “about” before its object.'],
-    [/\bmore better\b/ig,'better','“Better” is already the comparative form of “good”.'],
-    [/\bmyself [A-Z][a-z]+/g,'I am [your name]','For an introduction, say “I am…” or “My name is…”, not “Myself…”.']
-   ];
-   let corrected=text;
-   for(const [re,repl,why] of rules){if(re.test(corrected)){corrected=corrected.replace(re,repl);fixes.push(why);}}
-   if(/\bi am\b/i.test(text) && /\byesterday\b/i.test(text) && /\bgo\b/i.test(text)){fixes.push('For a completed action yesterday, use the past tense: “I went”.');}
-   if(!fixes.length)return {corrected:null,why:null};
-   return {corrected,why:fixes.join(' ')};
- }
- function makeReply(text){
-   const lower=text.toLowerCase();
-   if(/\b(my name is|i am|i'm)\b/.test(lower) && /\b(from|live|study|student)\b/.test(lower))
-     return 'Nice to meet you! What do you enjoy most about your studies, and why?';
-   if(/\bcollege|study|class|university\b/.test(lower))return 'That sounds interesting. Which subject do you enjoy most, and what makes it interesting for you?';
-   if(/\bjob|career|interview|company\b/.test(lower))return 'Good goal! What kind of role would you like to get, and what skills are you developing for it?';
-   if(/\btoday|morning|day|yesterday\b/.test(lower))return 'Thanks for sharing. What was the most interesting part of your day?';
-   if(/\b(ai|technology|computer|coding|programming)\b/.test(lower))return 'Great topic! How do you think this technology could change people’s lives?';
-   const prompts={
-    'daily life':'What is one thing you would like to improve in your daily routine?',
-    'college':'What is one skill you want to learn this semester?',
-    'technology':'Which technology excites you most, and why?',
-    'job interviews':'Why should a company hire you? Try answering in three sentences.',
-    'friends and hobbies':'What do you like doing with your friends in your free time?'
-   };
-   return prompts[topics()] || 'Can you tell me a little more about that?';
- }
- function handleSpeech(text){
-   if(!text.trim())return;
-   addBubble(text,'user');turnCount++;wordCount+=text.trim().split(/\s+/).length;
-   document.getElementById('turns').textContent=turnCount;document.getElementById('words').textContent=wordCount;
-   const result=correct(text);feedback.innerHTML='';
-   if(result.corrected){
-     const box=document.createElement('div');box.className='correction';
-     const strong=document.createElement('strong');strong.textContent='Let’s improve that:';
-     const p=document.createElement('p');p.textContent='Possible correction: '+result.corrected;
-     const small=document.createElement('p');small.textContent='Why: '+result.why+' (Hinglish: Is rule ko yaad rakho aur correct sentence dobara bolne ki practice karo.)';
-     box.append(strong,p,small);feedback.appendChild(box);
-     addBubble('Good effort! Try saying the improved sentence aloud. '+makeReply(text),'bot');
-     say('Good effort. Try saying the improved sentence aloud. '+makeReply(text));
-   } else {
-     const reply=makeReply(text);addBubble(reply,'bot');say(reply);
-   }
- }
- function start(){
-   if(!SpeechRecognition){statusEl.textContent='Speech recognition is not supported in this browser. Please try Google Chrome on Android.';return;}
-   if(listening)return;
-   recognition=new SpeechRecognition();recognition.lang='en-IN';recognition.interimResults=false;recognition.continuous=false;
-   recognition.onstart=()=>{listening=true;statusEl.textContent='Listening… Speak clearly in English.';startBtn.textContent='🎙 Listening…';};
-   recognition.onresult=e=>{const text=e.results[e.results.length-1][0].transcript;handleSpeech(text);};
-   recognition.onerror=e=>{statusEl.textContent='Microphone/recognition issue: '+e.error+'. Check microphone permission and internet.';};
-   recognition.onend=()=>{listening=false;startBtn.textContent='🎙 Start speaking';if(statusEl.textContent==='Listening… Speak clearly in English.')statusEl.textContent='Your turn is complete. Tap Start speaking for your next turn.';};
-   try{recognition.start();}catch(e){statusEl.textContent='Could not start microphone. Please try again.';}
- }
- function stop(){if(recognition&&listening)recognition.stop();synth.cancel();statusEl.textContent='Practice paused.';}
- startBtn.addEventListener('click',start);stopBtn.addEventListener('click',stop);
- if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+(function(){
+const $=id=>document.getElementById(id);let data={sessions:0,minutes:0,streak:0,lastDay:""};
+try{data=Object.assign(data,JSON.parse(localStorage.getItem("fb2-progress")||"{}"));}catch(e){}
+function save(){try{localStorage.setItem("fb2-progress",JSON.stringify(data));}catch(e){}}
+function update(){["sessionStat","pSessions"].forEach(id=>$(id).textContent=data.sessions||0);["minuteStat","pMinutes"].forEach(id=>$(id).textContent=data.minutes||0);["streakStat","pStreak"].forEach(id=>$(id).textContent=(data.streak||0)+" days");$("goalFill").style.width=Math.min(100,(data.minutes%21)/20*100)+"%";$("goalText").textContent=Math.min(data.minutes%21,20)+" of 20 minutes completed";}
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>{$("toast").style.display="none"},2400);}
+const pages=["home","practice","progress","profile","module"];
+function show(name){let page=pages.includes(name)?name:"module";document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(page+"Page").classList.add("active");document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"});}
+const modules={grammar:["Grammar Coach","Learn how to make clear, natural sentences.","✍️","Corrections that teach","In Phase 3, we'll add explanations, corrected examples and practice exercises."],pronunciation:["Pronunciation Coach","Build clearer, more confident speech.","🔊","Speak with clarity","In Phase 3, we'll explore browser-supported speech tools and pronunciation feedback."],vocabulary:["Smart Vocabulary","Learn useful words and remember them.","📚","A word a day","In Phase 3, we'll add vocabulary lists, Hindi meanings, example sentences and revision."],challenge:["Daily English Challenge","Small daily tasks to build a lasting habit.","🏆","Today's challenge","Introduce yourself in three sentences: your name, what you do, and something you enjoy."],stories:["Story-based Learning","Pick up English through short, enjoyable stories.","📖","Learn through stories","In Phase 4, we'll add short stories, vocabulary highlights and comprehension questions."],debate:["AI Debate Partner","Learn to share and support your opinions.","🗣️","Make your point","In Phase 4, we'll build guided debate topics with respectful prompts and feedback."],interview:["AI Interview Simulator","Practise answering career-focused questions.","💼","Prepare for interviews","In Phase 5, we'll add HR and technical interview scenarios with answer feedback."]};
+function go(name){if(name==="home"||name==="practice"||name==="progress"||name==="profile"){show(name);return;}const m=modules[name];if(!m)return;$("moduleTitle").textContent=m[0];$("moduleDesc").textContent=m[1];$("moduleEmoji").textContent=m[2];$("moduleHeading").textContent=m[3];$("moduleBody").textContent=m[4];show("module");}
+document.addEventListener("click",e=>{const goBtn=e.target.closest("[data-go]");if(goBtn)go(goBtn.dataset.go);const nav=e.target.closest("[data-page]");if(nav)show(nav.dataset.page);});
+$("themeBtn").addEventListener("click",()=>{document.documentElement.classList.toggle("light");let light=document.documentElement.classList.contains("light");try{localStorage.setItem("fb2-theme",light?"light":"dark");}catch(e){}$("themeBtn").textContent=light?"☾":"☼";});
+try{if(localStorage.getItem("fb2-theme")==="light"){document.documentElement.classList.add("light");$("themeBtn").textContent="☾";}}catch(e){}
+$("profileBtn").addEventListener("click",()=>show("profile"));
+$("practiceStart").addEventListener("click",()=>{data.sessions=(data.sessions||0)+1;const today=new Date().toISOString().slice(0,10);if(data.lastDay!==today){data.streak=(data.streak||0)+1;data.lastDay=today;}save();update();toast("Practice session started — the live AI coach arrives in Phase 2.");});
+$("level").addEventListener("change",e=>{try{localStorage.setItem("fb2-level",e.target.value);}catch(e){}toast("Learning level saved.");});
+$("language").addEventListener("change",e=>{try{localStorage.setItem("fb2-language",e.target.value);}catch(e){}toast("Explanation preference saved.");});
+try{if(localStorage.getItem("fb2-level"))$("level").value=localStorage.getItem("fb2-level");if(localStorage.getItem("fb2-language"))$("language").value=localStorage.getItem("fb2-language");}catch(e){}
+update();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 })();
 </script>
 </body></html>
