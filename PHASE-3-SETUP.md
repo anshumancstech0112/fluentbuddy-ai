@@ -15,7 +15,7 @@ This repository includes `worker.js` and `wrangler.toml`. The Worker expects an 
 
 1. Create a Cloudflare account and install Node.js on your computer.
 2. In `wrangler.toml`, set `APP_ORIGIN` to the exact website origin hosting FluentBuddy (scheme + hostname only, no path). For GitHub Pages, this is commonly `https://YOUR-USERNAME.github.io`.
-3. Set `AI_BASE_URL` and `AI_MODEL` to values supplied by the AI provider you choose. Provider availability, free quotas and model names can change; check the provider's current dashboard.
+3. The starter configuration is set up for Google's Gemini OpenAI-compatible Chat Completions endpoint and `gemini-3.7-flash`. Check Google AI Studio for current model availability and your account's free-tier quota before using it. If you choose another OpenAI-compatible provider, update `AI_BASE_URL` and `AI_MODEL` in `wrangler.toml`.
 4. From this project folder, run:
    ```bash
    npm install --save-dev wrangler
@@ -30,7 +30,7 @@ This repository includes `worker.js` and `wrangler.toml`. The Worker expects an 
 ## Important security and cost notes
 - Keep `AI_API_KEY` as a Worker Secret. If it was ever committed to a public repository, revoke it and create a new one.
 - The Worker only accepts requests from the exact `APP_ORIGIN`.
-- Before sharing the app publicly, enable rate limiting/abuse controls in Cloudflare and set spending or usage alerts with the AI provider. A free plan may have quotas and can change; this setup does not guarantee unlimited free AI.
+- Before sharing the app publicly, enable rate limiting/abuse controls in Cloudflare and set spending or usage alerts with the AI provider. Gemini's free tier currently offers free input/output tokens for eligible models, but quotas and model access are limited and can change. Google states that content on the free tier may be used to improve its products, so do not enter passwords, private documents, or sensitive personal information. This setup does not guarantee unlimited free AI.
 - Do not deploy with placeholder values in `wrangler.toml`.
 - The PWA's static files can be hosted separately; the Worker is the protected AI backend.
 
