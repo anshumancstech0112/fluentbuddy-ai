@@ -6,6 +6,6 @@ compatibility_date = "2026-12-06"
 # Replace this with the exact origin where your PWA is hosted (scheme + hostname, no path).
 APP_ORIGIN = "https://YOUR-GITHUB-USERNAME.github.io"
 # OpenAI-compatible Chat Completions endpoint from your chosen AI provider.
-AI_BASE_URL = "https://YOUR-PROVIDER.example/v1/chat/completions"
+AI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 # Model identifier supported by your chosen provider.
-AI_MODEL = "YOUR-MODEL-ID"
+AI_MODEL = "gemini-3.7-flash"
