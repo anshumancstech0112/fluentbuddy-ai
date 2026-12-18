@@ -77,24 +77,62 @@ export default {
       "Be respectful and supportive. Never claim to hear pronunciation unless audio analysis was actually provided."
     ].join(" ");
 
-    try {
-      const upstream = await fetch(env.AI_BASE_URL, {
-        method: "POST",
-        headers: {
-          "Authorization": "Bearer " + env.AI_API_KEY,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          model: env.AI_MODEL,
-          messages: [{ role: "system", content: system }, ...messages],
-          temperature: 0.7,
-          max_tokens: 450
-        })
-      });
-      if (!upstream.ok) {
-        // Do not expose provider response bodies, headers, or credentials to the browser.
-        return json({ error: "The AI provider could not complete the request (HTTP " + upstream.status + "). Check provider settings or usage limits." }, 502, allowed);
+    // Retry transient provider overloads (503) with bounded exponential backoff.
+    // A per-attempt deadline prevents one stalled provider call from hanging the chat indefinitely.
+    let upstream = null;
+    let lastStatus = 0;
+    let lastError = null;
+    const maxAttempts = 3;
+
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      try {
+        upstream = await fetch(env.AI_BASE_URL, {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer " + env.AI_API_KEY,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            model: env.AI_MODEL,
+            messages: [{ role: "system", content: system }, ...messages],
+            temperature: 0.7,
+            max_tokens: 300
+          }),
+          signal: AbortSignal.timeout(30000)
+        });
+        lastStatus = upstream.status;
+        lastError = null;
+
+        if (upstream.ok || upstream.status !== 503 || attempt === maxAttempts - 1) {
+          break;
+        }
+      } catch (error) {
+        lastError = error;
+        upstream = null;
+        if (attempt === maxAttempts - 1) break;
       }
+
+      const delayMs = 1000 * (2 ** attempt) + Math.floor(Math.random() * 300);
+      await new Promise(resolve => setTimeout(resolve, delayMs));
+    }
+
+    if (!upstream) {
+      return json({
+        error: lastError && lastError.name === "TimeoutError"
+          ? "The AI provider took too long to respond. Please try again in a moment."
+          : "Could not connect to the AI provider after several attempts. Please try again."
+      }, 504, allowed);
+    }
+
+    if (!upstream.ok) {
+      // Never expose provider response bodies, headers, or credentials to the browser.
+      const status = upstream.status === 503 ? 503 : 502;
+      return json({
+        error: "The AI provider is temporarily unavailable (HTTP " + upstream.status + "). Please try again shortly."
+      }, status, allowed);
+    }
+
+    try {
       const data = await upstream.json();
       const reply = data && data.choices && data.choices[0] && data.choices[0].message
         ? data.choices[0].message.content
@@ -104,7 +142,7 @@ export default {
       }
       return json({ reply: reply.trim() }, 200, allowed);
     } catch {
-      return json({ error: "Could not connect to the AI provider. Check the Worker configuration." }, 502, allowed);
+      return json({ error: "The AI provider returned an unreadable response." }, 502, allowed);
     }
   }
 };
